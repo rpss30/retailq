@@ -17,12 +17,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_data.py
+python scripts/clean_data.py
 ```
 
-This writes `data/raw/online_retail_ii.csv`, which combines both workbook sheets without cleaning.
+`download_data.py` writes `data/raw/online_retail_ii.csv`, which combines both workbook sheets without cleaning. `clean_data.py` applies the treatments in the [data quality log](docs/data_quality_log.md) and writes `data/processed/transactions_clean.csv`.
 
 ## Progress
 
 | Stage | Output |
 |---|---|
 | Data profiling | [`notebooks/01_data_profiling.ipynb`](notebooks/01_data_profiling.ipynb), [`docs/data_quality_log.md`](docs/data_quality_log.md) |
+| Data cleaning | [`scripts/clean_data.py`](scripts/clean_data.py) |
