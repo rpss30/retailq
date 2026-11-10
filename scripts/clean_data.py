@@ -20,15 +20,15 @@ OUT_CSV = ROOT / "data" / "processed" / "transactions_clean.csv"
 OVERLAP_SHEET = "Year 2009-2010"
 OVERLAP_START = pd.Timestamp("2010-12-01")
 
-# DQ-07: service, fee, manual, accounting, test and voucher codes
+# DQ-07: service, fee, manual, accounting, test and voucher codes (upper case, see DQ-15)
 NON_PRODUCT_CODES = {
     "POST", "DOT", "C2", "C3",                      # postage and carriage
     "BANK CHARGES", "AMAZONFEE", "CRUK",            # fees and commission
-    "M", "m", "D", "S", "ADJUST", "ADJUST2", "B",   # manual, discount, samples, adjustments
+    "M", "D", "S", "ADJUST", "ADJUST2", "B",        # manual, discount, samples, adjustments
     "TEST001", "TEST002",                           # test lines
     "GIFT",                                         # gift voucher
 }
-NON_PRODUCT_PREFIXES = ("gift_",)                   # gift vouchers, e.g. gift_0001_20
+NON_PRODUCT_PREFIXES = ("GIFT_",)                   # gift vouchers, e.g. gift_0001_20
 
 # DQ-11: labels that are ambiguous or unreadable on maps
 COUNTRY_MAP = {
@@ -105,6 +105,8 @@ def canonical_descriptions(df: pd.DataFrame) -> pd.Series:
 
 
 def add_flags(df: pd.DataFrame) -> pd.DataFrame:
+    # DQ-15: variant suffixes are sometimes keyed in lower case (15056bl vs 15056BL)
+    df["stock_code"] = df["stock_code"].str.upper()
     df["transaction_type"] = classify_transactions(df)
     df["is_product"] = ~(
         df["stock_code"].isin(NON_PRODUCT_CODES)
@@ -136,6 +138,7 @@ def validate(raw_rows: int, df: pd.DataFrame, log: dict) -> None:
     included = df["include_in_sales"] | df["include_in_returns"]
     assert df.loc[included, "product_description"].notna().all(), "included line without a description"
     assert df.groupby("invoice")["customer_id"].nunique().max() <= 1, "invoice linked to several customers"
+    assert not df["stock_code"].str.contains("[a-z]").any(), "stock code with lower-case letters"
 
 
 def summarise(df: pd.DataFrame, log: dict) -> None:
