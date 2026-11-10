@@ -1,6 +1,6 @@
 # RetailQ — Retail Sales & Customer Analytics
 
-End-to-end analysis of two years of transactions from a UK online giftware retailer: data cleaning, SQL modelling and analysis, exploratory analysis in Python, an Excel workbook, and a Power BI report.
+End-to-end analysis of two years of transactions from a UK online giftware retailer: data cleaning, SQL modelling and analysis, exploratory analysis in Python, an Excel workbook, and a Tableau Public dashboard.
 
 > Work in progress. This README will be expanded as each stage is completed.
 
@@ -18,9 +18,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_data.py
 python scripts/clean_data.py
+scripts/build_database.sh
 ```
 
-`download_data.py` writes `data/raw/online_retail_ii.csv`, which combines both workbook sheets without cleaning. `clean_data.py` applies the treatments in the [data quality log](docs/data_quality_log.md) and writes `data/processed/transactions_clean.csv`.
+`download_data.py` writes `data/raw/online_retail_ii.csv`, which combines both workbook sheets without cleaning. `clean_data.py` applies the treatments in the [data quality log](docs/data_quality_log.md) and writes `data/processed/transactions_clean.csv`. `build_database.sh` needs a running PostgreSQL server (it uses the standard `PG*` environment variables). It creates a `retailq` database, builds the [star schema](docs/data_model.md) and runs the reconciliation checks.
 
 ## Progress
 
@@ -28,3 +29,4 @@ python scripts/clean_data.py
 |---|---|
 | Data profiling | [`notebooks/01_data_profiling.ipynb`](notebooks/01_data_profiling.ipynb), [`docs/data_quality_log.md`](docs/data_quality_log.md) |
 | Data cleaning | [`scripts/clean_data.py`](scripts/clean_data.py) |
+| Data model | [`sql/schema/`](sql/schema), [`docs/data_model.md`](docs/data_model.md) |

@@ -45,7 +45,7 @@ Guiding rule: only true duplicates are removed. Every other issue becomes a flag
 | `include_in_sales` | Sale lines for real, priced products: the basis for every sales metric |
 | `include_in_returns` | Cancellation lines for real, priced products: the basis for returns metrics |
 
-## Headline totals (for reconciliation in SQL, Excel and Power BI)
+## Headline totals (for reconciliation in SQL, Excel and Tableau)
 
 | Measure | Definition | Value |
 |---|---|---|
