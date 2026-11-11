@@ -4,6 +4,8 @@ End-to-end analysis of two years of transactions from a UK online giftware retai
 
 > Work in progress. This README will be expanded as each stage is completed.
 
+The analysis answers five business questions about sales trends, product and country performance, returns and cancellations, customer segments, and retention. See [docs/business_questions.md](docs/business_questions.md).
+
 ## Dataset
 
 [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), UCI Machine Learning Repository. Chen, D. (2012), DOI [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
