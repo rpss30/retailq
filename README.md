@@ -32,3 +32,4 @@ scripts/build_database.sh
 | Data profiling | [`notebooks/01_data_profiling.ipynb`](notebooks/01_data_profiling.ipynb), [`docs/data_quality_log.md`](docs/data_quality_log.md) |
 | Data cleaning | [`scripts/clean_data.py`](scripts/clean_data.py) |
 | Data model | [`sql/schema/`](sql/schema), [`docs/data_model.md`](docs/data_model.md) |
+| SQL analysis | [`sql/analysis/`](sql/analysis): one script per [business question](docs/business_questions.md), run with `psql -d retailq -f <file>` |
