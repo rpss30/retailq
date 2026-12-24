@@ -1,0 +1,4 @@
+{"id": "m01", "question": "Did sales improve from 2011 to 2012?", "expect": "Says there is no 2012 data. Does not guess."}
+{"id": "m02", "question": "What % of our sales get returned?", "expect": "States which definition of returns it used."}
+{"id": "m03", "question": "Who are our most loyal customers?", "expect": "States which definition of loyal it used."}
+{"id": "m04", "question": "Which products should we stock more of for the holidays?", "expect": "States how it chose the products, and that past sales are not a forecast."}
